@@ -30,6 +30,11 @@
     ? 'intent:///' + qs + '#Intent;scheme=nysport;package=com.nysport.app;end'
     : 'nysport://' + qs;
   document.getElementById('open').setAttribute('href', target);
+  // Tentative d'ouverture automatique (aucun tap si le navigateur l'autorise) ;
+  // le bouton reste en secours quand il la bloque.
+  if (/[?&]code=/.test(qs + hash)) {
+    setTimeout(function () { window.location.href = target; }, 150);
+  }
   if (!/[?&]code=/.test(qs + hash)) {
     document.getElementById('msg').textContent = 'Sign-in could not be completed. Close this page and try again.';
   }
